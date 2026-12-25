@@ -1,0 +1,6 @@
+{
+  "name": "Stick Strike",
+  "description": "Tactical 2D stickfigure shooter inspired by CS2 with realistic weapon recoil patterns, economy buy phase, bomb defusal, and PC plus mobile controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "Season": {
+      "title": "Competitive Season",
+      "description": "A ranked competitive season created exclusively by the game owner.",
+      "type": "object",
+      "properties": {
+        "seasonNumber": {
+          "type": "integer",
+          "description": "Sequential season number (1, 2, 3...)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[a-zA-Z0-9 :\\-_!]+$",
+          "description": "Display title of the competitive season."
+        },
+        "theme": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Map/operation theme subtitle for the season."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"],
+          "description": "Whether this season is currently active or archived."
+        },
+        "startingMmr": {
+          "type": "integer",
+          "description": "Starting MMR for new ranked entrants in this season."
+        },
+        "kFactor": {
+          "type": "integer",
+          "description": "Base MMR rating swing per ranked match."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public visibility marker for seasonal listings."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the verified owner who created the season."
+        },
+        "createdByEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Verified owner email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the season was launched."
+        }
+      },
+      "required": [
+        "seasonNumber",
+        "name",
+        "theme",
+        "status",
+        "startingMmr",
+        "kFactor",
+        "visibility",
+        "createdByUid",
+        "createdByEmail",
+        "createdAt"
+      ]
+    },
+    "RankedProfile": {
+      "title": "Seasonal Ranked Profile",
+      "description": "Player's public competitive MMR and match stats for a specific season.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seasonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "mmr": {
+          "type": "integer"
+        },
+        "peakMmr": {
+          "type": "integer"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "Bronze",
+            "Silver",
+            "Gold",
+            "Platinum",
+            "Diamond",
+            "Master",
+            "Grandmaster"
+          ]
+        },
+        "wins": {
+          "type": "integer"
+        },
+        "losses": {
+          "type": "integer"
+        },
+        "kills": {
+          "type": "integer"
+        },
+        "deaths": {
+          "type": "integer"
+        },
+        "matchesPlayed": {
+          "type": "integer"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "seasonId",
+        "displayName",
+        "mmr",
+        "peakMmr",
+        "tier",
+        "wins",
+        "losses",
+        "kills",
+        "deaths",
+        "matchesPlayed",
+        "visibility",
+        "updatedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "Ranked Match Record",
+      "description": "Immutable record of a completed ranked match for a player.",
+      "type": "object",
+      "properties": {
+        "seasonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["ranked", "casual"]
+        },
+        "mapId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "team": {
+          "type": "string",
+          "enum": ["CT", "T"]
+        },
+        "won": {
+          "type": "boolean"
+        },
+        "ctScore": {
+          "type": "integer"
+        },
+        "tScore": {
+          "type": "integer"
+        },
+        "kills": {
+          "type": "integer"
+        },
+        "deaths": {
+          "type": "integer"
+        },
+        "mmrDelta": {
+          "type": "integer"
+        },
+        "newMmr": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "seasonId",
+        "ownerUid",
+        "displayName",
+        "mode",
+        "mapId",
+        "team",
+        "won",
+        "ctScore",
+        "tScore",
+        "kills",
+        "deaths",
+        "mmrDelta",
+        "newMmr",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/seasons/{seasonId}": {
+      "schema": { "$ref": "#/entities/Season" },
+      "description": "Competitive ranked seasons. Only the verified owner (macplayer1000@gmail.com) may create or update seasons."
+    },
+    "/rankedProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/RankedProfile" },
+      "description": "Per-season ranked player ratings and standings for leaderboards."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Per-player ranked match history scoped to the owning user."
+    }
+  }
+}
